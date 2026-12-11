@@ -8,7 +8,7 @@ session_start();
 // TODO: on POST validate CSRF + fields, create the user with a HASHED password,
 //       then redirect to login.php. On GET render the form (include a CSRF token field).
 $error = "";
-if($_SERVER["REQUST_METHOD"] === "POST"){
+if($_SERVER["REQUEST_METHOD"] === "POST"){
   if(!csrf_validate($_POST["csrf_token"] ?? null)){
     http_response_code(403);
     exit("Invalid CSRF token.");
